@@ -1,0 +1,65 @@
+{
+ "T": 2.4153695106506348,
+ "sheet_px": 2425404,
+ "real_max": 3.509474277496338,
+ "real_p999_bg": 3.377704381942749,
+ "bg_max": 3.509474277496338,
+ "n_cands": 4,
+ "boxes_found": [
+  1
+ ],
+ "n_outside": 3,
+ "cands": [
+  {
+   "area": 741,
+   "box": 1,
+   "near": true,
+   "peak": 2.508908271789551
+  },
+  {
+   "area": 9946,
+   "box": 0,
+   "near": false,
+   "peak": 3.509474277496338
+  },
+  {
+   "area": 9923,
+   "box": 0,
+   "near": false,
+   "peak": 3.309216022491455
+  },
+  {
+   "area": 949,
+   "box": 0,
+   "near": false,
+   "peak": 2.6011996269226074
+  }
+ ],
+ "per_box": [
+  {
+   "box": 1,
+   "sheet_frac": 0.9202794351495712,
+   "S_max": 2.508908271789551,
+   "frac_label_above_T": 0.01064939580978875,
+   "inbox_auc_raw": 0.8733695033385179,
+   "inbox_auc_zflip": 0.7125514424322049
+  },
+  {
+   "box": 2,
+   "sheet_frac": 0.8971798252171195,
+   "S_max": 2.046907663345337,
+   "frac_label_above_T": 0.0,
+   "inbox_auc_raw": 0.8020408600262018,
+   "inbox_auc_zflip": 0.5457994895230697
+  },
+  {
+   "box": 3,
+   "sheet_frac": 0.806498143854034,
+   "S_max": 2.0283994674682617,
+   "frac_label_above_T": 0.0,
+   "inbox_auc_raw": 0.8775694635352337,
+   "inbox_auc_zflip": 0.45909549222178464
+  }
+ ],
+ "GATE_PASS": false
+}

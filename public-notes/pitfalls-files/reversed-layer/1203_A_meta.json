@@ -1,0 +1,16 @@
+{
+ "tifxyz": "auto_grown_20251005230830031",
+ "vol": "PHerc1203/volumes/20260319130212-2.403um-0.2m-77keV-masked.zarr",
+ "roi": [
+  7886,
+  12000,
+  3428,
+  7200
+ ],
+ "step_cells": 0.012834,
+ "ns": 1.0,
+ "out": "1203_A",
+ "affine": "aff_1203_113to77_xyz.json",
+ "modes": "real,rev,sh+30,sh-30",
+ "stride": 128
+}

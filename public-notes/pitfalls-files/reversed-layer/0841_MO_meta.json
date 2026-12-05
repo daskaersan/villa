@@ -1,0 +1,16 @@
+{
+ "tifxyz": "20260220213127-on-20260319124803-2.403um.tifxyz",
+ "vol": "PHerc0841/volumes/20260319124803-2.403um-0.2m-77keV-masked.zarr",
+ "roi": [
+  5800,
+  8000,
+  11600,
+  15200
+ ],
+ "step_cells": 0.05,
+ "ns": -1.0,
+ "out": "0841_MO",
+ "affine": null,
+ "modes": "real,rev",
+ "stride": 128
+}
