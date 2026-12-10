@@ -104,7 +104,8 @@ MaskGrid maskGridOf(sources::SourceReader& mask, std::int64_t rows, std::int64_t
     return {height / rows, width / cols, shape.size() == 3};
 }
 // Clears `valid` of the vertices in the window (rows x cols from grid row r0, column c0) whose
-// mask block has a zero pixel.
+// mask block has a pixel below 255, the tifxyz rule (lasagna/tifxyz_format.md) that VC's
+// writers (0 / 255) and vc_object_store's validityFromMask share.
 void applyMask(sources::SourceReader& mask, const MaskGrid& g, std::int64_t r0, std::int64_t c0, std::int64_t rows, std::int64_t cols, std::uint8_t* valid)
 {
     std::vector<std::int64_t> start{r0 * g.factorY, c0 * g.factorX}, size{rows * g.factorY, cols * g.factorX};
@@ -113,12 +114,13 @@ void applyMask(sources::SourceReader& mask, const MaskGrid& g, std::int64_t r0, 
         size.insert(size.begin(), 1);
     }
     const auto stored = mask.read(start, size);
-    const auto item = stored.itemsize();
+    const auto type = elementOf(stored.dtype);
+    const auto item = type.itemsize;
     const auto height = rows * g.factorY, width = cols * g.factorX;
     for (std::int64_t y = 0; y < height; ++y)
         for (std::int64_t x = 0; x < width; ++x) {
             const auto* p = stored.data.get() + (std::size_t(y) * std::size_t(width) + std::size_t(x)) * item;
-            if (std::all_of(p, p + item, [](std::uint8_t b) { return b == 0; })) valid[std::size_t(y / g.factorY) * std::size_t(cols) + std::size_t(x / g.factorX)] = 0;
+            if (!(type.load(p) >= 255.0)) valid[std::size_t(y / g.factorY) * std::size_t(cols) + std::size_t(x / g.factorX)] = 0;
         }
 }
 // A block's values as floats, every `stride`th output.

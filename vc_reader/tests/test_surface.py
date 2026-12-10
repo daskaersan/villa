@@ -251,7 +251,7 @@ class SurfaceTests(unittest.TestCase):
         root=self.root/'surface';root.mkdir()
         for axis,values in zip('xyz',self.xyz):tifffile.imwrite(root/(axis+'.tif'),values)
         (root/'meta.json').write_text(json.dumps({'scale':[.5,.25]}))
-        mask=np.ones((8,9),np.uint8);mask[3,3]=0;tifffile.imwrite(root/'mask.tif',mask)
+        mask=np.full((8,9),255,np.uint8);mask[3,3]=0;tifffile.imwrite(root/'mask.tif',mask)
         surf=self.surface.replace(geometry=Storage(str(root),'tifxyz'),axes=('y','x'),pixel_to_uv=None)
         for backend in ('cpu',):
             with open_sample(self.reference,backend=backend) as reader:

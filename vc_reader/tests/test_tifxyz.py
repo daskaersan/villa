@@ -46,7 +46,7 @@ def test_reads_other_writers_and_mask(tmp_path):
     grid = _grid(40, 40)
     for axis, name in enumerate('xyz'):
         tifffile.imwrite(path / f'{name}.tif', grid[..., axis], tile=(16, 16), compression='zlib')
-    mask = np.ones((40, 40), np.uint8)
+    mask = np.full((40, 40), 255, np.uint8)
     mask[3, 4] = 0
     tifffile.imwrite(path / 'mask.tif', mask)
     (path / 'meta.json').write_text(json.dumps({'uuid': 'u', 'scale': [1, 1], 'bbox': [[-1, -1, -1], [-1, -1, -1]]}))
@@ -55,7 +55,8 @@ def test_reads_other_writers_and_mask(tmp_path):
     assert (surface.xyz[3, 4] == -1).all()
     assert surface.bbox[0] == grid[..., 0].min()
     assert tifxyz.read(path, mask=False).valid.all()
-    pages = np.ones((2, 40, 40), np.uint8)
+    pages = np.full((2, 40, 40), 255, np.uint8)
+    pages[1] = 0  # only page 0 is validity
     pages[0, 7, 8] = 0
     tifffile.imwrite(path / 'mask.tif', pages)
     assert tifxyz.read(path).valid.sum() == 1599 and not tifxyz.read(path).valid[7, 8]
@@ -66,6 +67,26 @@ def test_reads_other_writers_and_mask(tmp_path):
     tifffile.imwrite(path / 'mask.tif', np.ones((5, 5), np.uint8))
     with pytest.raises(ValueError, match='mask shape'):
         tifxyz.read(path)
+
+
+@pytest.mark.parametrize('dtype', [np.uint8, np.uint16, np.float32])
+def test_mask_keeps_only_255_and_above(tmp_path, dtype):
+    # lasagna/tifxyz_format.md: mask values >= 255 keep a vertex, values < 255 invalidate it (#2482).
+    path = tmp_path / 's'
+    path.mkdir()
+    grid = _grid(12, 12)
+    for axis, name in enumerate('xyz'):
+        tifffile.imwrite(path / f'{name}.tif', grid[..., axis])
+    (path / 'meta.json').write_text(json.dumps({'uuid': 'u', 'scale': [1, 1], 'bbox': [[-1, -1, -1], [-1, -1, -1]]}))
+    mask = np.full((12, 12), 255, dtype)
+    for i, value in enumerate([0, 1, 128, 254]):
+        mask[i, i] = value
+    mask[5, 5] = 1000 if dtype != np.uint8 else 255
+    tifffile.imwrite(path / 'mask.tif', mask)
+    valid = tifxyz.read(path).valid
+    assert not valid[[0, 1, 2, 3], [0, 1, 2, 3]].any()
+    assert valid.sum() == 12 * 12 - 4 and valid[5, 5]
+    assert (tifxyz.read_mask(path, (12, 12)) == valid).all()
 
 
 def test_list_warns_on_bad_metadata(tmp_path):

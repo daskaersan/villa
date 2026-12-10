@@ -81,7 +81,7 @@ Implications:
 If `mask.tif` exists and is not explicitly ignored by the caller, it further invalidates vertices.
 
 - Conceptually, `mask.tif` is a “validity mask”. Values >= 255 are treated as “keep”; values < 255 invalidate.
-- Only **channel 0** is considered for validity. If the TIFF is multi-channel, channel 0 of each pixel is the validity value.
+- The mask is one sample per pixel. A multi-page `mask.tif` uses page 0 for validity; later pages are ignored.
 
 Resolution / scaling:
 
@@ -91,7 +91,7 @@ Resolution / scaling:
 
 Note:
 
-- Non-integer scaling is ignored by the loader (mask may effectively be skipped).
+- A mask whose size is not an integer multiple of the grid in both axes is an error: the surface fails to load.
 
 ## 5. Metadata (`meta.json`)
 
