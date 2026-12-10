@@ -61,8 +61,8 @@ def load_tifxyz(path: Path):
     x, y, z = (tifffile.imread(path / f"{a}.tif").astype(np.float32) for a in "xyz")
     valid = np.isfinite(x) & np.isfinite(y) & np.isfinite(z) & (x != -1) & (y != -1) & (z != -1)
     mask = path / "mask.tif"
-    if mask.exists():
-        valid &= tifffile.imread(mask) > 0
+    if mask.exists():  # values below 255 invalidate (lasagna/tifxyz_format.md), as in vc_reader
+        valid &= tifffile.imread(mask) >= 255
     return np.stack([z, y, x], -1), valid, json.loads((path / "meta.json").read_text())
 
 
