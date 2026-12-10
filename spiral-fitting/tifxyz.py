@@ -195,9 +195,11 @@ def load_tifxyz(path):
         erosion_cells_override = metadata.get('spiral_patch_erode_cells')
     z_np = np.array(Image.open(f'{path}/z.tif'))
 
-    # Some patches mark invalid vertices via mask.tif (mask == 0) rather than the -1 sentinel in
-    # x/y/z, so masked-out vertices can carry real coordinates. Force those to -1 so the standard
-    # validity logic (zyxs != -1) is correct. Patches without mask.tif are unaffected.
+    # Some patches mark invalid vertices via mask.tif rather than the -1 sentinel in x/y/z, so
+    # masked-out vertices can carry real coordinates. Force those to -1 so the standard validity
+    # logic (zyxs != -1) is correct. A mask value below 255 invalidates, the tifxyz rule
+    # (lasagna/tifxyz_format.md) that vc_reader and vc_object_store share (#2482). Patches
+    # without mask.tif are unaffected.
     mask_path = f'{path}/mask.tif'
     mask = None
     if os.path.exists(mask_path):
@@ -209,7 +211,7 @@ def load_tifxyz(path):
     x_np = np.array(Image.open(f'{path}/x.tif'))
     zyxs_np = np.stack([z_np, y_np, x_np], axis=-1)
     if mask is not None:
-        zyxs_np[mask == 0] = -1.0
+        zyxs_np[~(mask >= 255)] = -1.0
 
     zyxs = torch.from_numpy(zyxs_np).to(torch.float32)
 
