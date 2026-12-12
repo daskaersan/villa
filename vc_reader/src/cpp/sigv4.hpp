@@ -16,6 +16,9 @@
 #include <cpuid.h>
 #include <immintrin.h>
 #define VCR_SHA256_X86 1
+#elif defined(__aarch64__) && defined(__ARM_FEATURE_SHA2)
+#include <arm_neon.h>
+#define VCR_SHA256_ARM 1  // every arm64 Mac; other arm64 builds when the target has the crypto extension
 #endif
 
 namespace vcr {
@@ -100,10 +103,38 @@ private:
             blocksSha(h_, p, count);
             return;
         }
+#elif defined(VCR_SHA256_ARM)
+        blocksSha(h_, p, count);
+        return;
 #endif
         for (; count; --count, p += 64)
             block(p);
     }
+
+#ifdef VCR_SHA256_ARM
+    static void blocksSha(std::uint32_t* h, const std::uint8_t* p, std::size_t count)
+    {
+        uint32x4_t s0 = vld1q_u32(h), s1 = vld1q_u32(h + 4);  // ABCD, EFGH
+        for (; count; --count, p += 64) {
+            const uint32x4_t abcd = s0, efgh = s1;
+            uint32x4_t w[4];
+            for (int i = 0; i < 4; ++i)
+                w[i] = vreinterpretq_u32_u8(vrev32q_u8(vld1q_u8(p + 16 * i)));
+            for (int i = 0; i < 16; ++i) {  // rounds 4i..4i+3 use w[i % 4] = W[4i..4i+3]
+                const uint32x4_t wk = vaddq_u32(w[i & 3], vld1q_u32(k + 4 * i));
+                const uint32x4_t before = s0;
+                s0 = vsha256hq_u32(s0, s1, wk);
+                s1 = vsha256h2q_u32(s1, before, wk);
+                if (i < 12)  // W[4i+16..4i+19] takes the place of W[4i..4i+3]
+                    w[i & 3] = vsha256su1q_u32(vsha256su0q_u32(w[i & 3], w[(i + 1) & 3]), w[(i + 2) & 3], w[(i + 3) & 3]);
+            }
+            s0 = vaddq_u32(s0, abcd);
+            s1 = vaddq_u32(s1, efgh);
+        }
+        vst1q_u32(h, s0);
+        vst1q_u32(h + 4, s1);
+    }
+#endif
 
 #ifdef VCR_SHA256_X86
     static bool shaExtensions()
