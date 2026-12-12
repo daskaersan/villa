@@ -12,6 +12,12 @@
 #include <utility>
 #include <vector>
 
+#if defined(__x86_64__) && (defined(__GNUC__) || defined(__clang__))
+#include <cpuid.h>
+#include <immintrin.h>
+#define VCR_SHA256_X86 1
+#endif
+
 namespace vcr {
 
 class Sha256 {
@@ -30,11 +36,13 @@ public:
             n -= take;
             if (used_ < sizeof buf_)
                 return;
-            block(buf_);
+            blocks(buf_, 1);
             used_ = 0;
         }
-        for (; n >= sizeof buf_; p += sizeof buf_, n -= sizeof buf_)
-            block(p);
+        const std::size_t whole = n / sizeof buf_;
+        blocks(p, whole);
+        p += whole * sizeof buf_;
+        n -= whole * sizeof buf_;
         std::memcpy(buf_, p, n);
         used_ = n;
     }
@@ -70,17 +78,74 @@ public:
 private:
     static std::uint32_t rotr(std::uint32_t x, int n) { return (x >> n) | (x << (32 - n)); }
 
+    static constexpr std::uint32_t k[64] = {
+        0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+        0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+        0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+        0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+        0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+        0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+        0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+        0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2};
+
+    // Compresses `count` whole blocks: with the x86 SHA extensions where the CPU has them (the
+    // same digest, several times faster; cached files are hashed whole for their identity).
+    void blocks(const std::uint8_t* p, std::size_t count)
+    {
+        if (count == 0)
+            return;
+#ifdef VCR_SHA256_X86
+        static const bool sha = shaExtensions();
+        if (sha) {
+            blocksSha(h_, p, count);
+            return;
+        }
+#endif
+        for (; count; --count, p += 64)
+            block(p);
+    }
+
+#ifdef VCR_SHA256_X86
+    static bool shaExtensions()
+    {
+        unsigned a, b, c, d;
+        return __get_cpuid(1, &a, &b, &c, &d) && (c & bit_SSE4_1) && __get_cpuid_count(7, 0, &a, &b, &c, &d) && (b & bit_SHA);
+    }
+
+    __attribute__((target("sha,sse4.1"))) static void blocksSha(std::uint32_t* h, const std::uint8_t* p, std::size_t count)
+    {
+        const __m128i bigEndian = _mm_set_epi64x(0x0c0d0e0f08090a0bULL, 0x0405060700010203ULL);
+        // The instructions keep the state as ABEF and CDGH.
+        __m128i t = _mm_shuffle_epi32(_mm_loadu_si128(reinterpret_cast<const __m128i*>(h)), 0xB1);       // CDAB
+        __m128i s1 = _mm_shuffle_epi32(_mm_loadu_si128(reinterpret_cast<const __m128i*>(h + 4)), 0x1B);  // EFGH
+        __m128i s0 = _mm_alignr_epi8(t, s1, 8);                                                          // ABEF
+        s1 = _mm_blend_epi16(s1, t, 0xF0);                                                               // CDGH
+        for (; count; --count, p += 64) {
+            const __m128i abef = s0, cdgh = s1;
+            __m128i w[4];
+            for (int i = 0; i < 4; ++i)
+                w[i] = _mm_shuffle_epi8(_mm_loadu_si128(reinterpret_cast<const __m128i*>(p + 16 * i)), bigEndian);
+            for (int i = 0; i < 16; ++i) {  // rounds 4i..4i+3 use w[i % 4] = W[4i..4i+3]
+                const __m128i wk = _mm_add_epi32(w[i & 3], _mm_loadu_si128(reinterpret_cast<const __m128i*>(k + 4 * i)));
+                s1 = _mm_sha256rnds2_epu32(s1, s0, wk);
+                s0 = _mm_sha256rnds2_epu32(s0, s1, _mm_shuffle_epi32(wk, 0x0E));
+                if (i < 12)  // W[4i+16..4i+19] takes the place of W[4i..4i+3]
+                    w[i & 3] = _mm_sha256msg2_epu32(
+                        _mm_add_epi32(_mm_sha256msg1_epu32(w[i & 3], w[(i + 1) & 3]), _mm_alignr_epi8(w[(i + 3) & 3], w[(i + 2) & 3], 4)),
+                        w[(i + 3) & 3]);
+            }
+            s0 = _mm_add_epi32(s0, abef);
+            s1 = _mm_add_epi32(s1, cdgh);
+        }
+        t = _mm_shuffle_epi32(s0, 0x1B);                                                                  // FEBA
+        s1 = _mm_shuffle_epi32(s1, 0xB1);                                                                 // DCHG
+        _mm_storeu_si128(reinterpret_cast<__m128i*>(h), _mm_blend_epi16(t, s1, 0xF0));                    // DCBA
+        _mm_storeu_si128(reinterpret_cast<__m128i*>(h + 4), _mm_alignr_epi8(s1, t, 8));                   // HGFE
+    }
+#endif
+
     void block(const std::uint8_t* p)
     {
-        static constexpr std::uint32_t k[64] = {
-            0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
-            0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
-            0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
-            0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
-            0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
-            0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
-            0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
-            0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2};
         std::uint32_t w[64];
         for (int i = 0; i < 16; ++i)
             w[i] = std::uint32_t(p[4 * i]) << 24 | std::uint32_t(p[4 * i + 1]) << 16 |
