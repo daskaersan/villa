@@ -661,7 +661,12 @@ cv::Mat_<uint8_t> QuadSurface::vertexMask(const cv::Rect& rectangle)
     auto pixels = (*mask)(cv::Rect(area.x * sx, area.y * sy, area.width * sx, area.height * sy));
     normalizeMaskChannel(pixels);
     if (area.size() == _points->size()) *mask = pixels;
-    if (sx == 1 && sy == 1) return pixels;
+    if (sx == 1 && sy == 1) {
+        // Same rule as the oversampled path and the store: only 255 keeps a vertex.
+        cv::Mat_<uint8_t> result;
+        cv::compare(pixels, 255, result, cv::CMP_GE);
+        return result;
+    }
 
     cv::Mat_<double> values;
     pixels.convertTo(values, CV_64F);

@@ -504,6 +504,25 @@ TEST_CASE("local mask reduction matches full reads on strided 16-bit color input
     CHECK(cv::countNonZero(clipped) == 4);
 }
 
+TEST_CASE("vertexMask applies the same 255 rule to grid-size and oversampled masks (#2482)")
+{
+    const cv::Size size(5, 1);
+    const uint8_t values[] = {0, 1, 128, 254, 255};
+    for (const int factor : {1, 2, 3}) {
+        CAPTURE(factor);
+        QuadSurface surface(makePlanarGrid(size.height, size.width), {1, 1});
+        cv::Mat_<uint8_t> mask(size.height * factor, size.width * factor, uint8_t{255});
+        for (int c = 0; c < size.width; ++c) mask(factor - 1, c * factor) = values[c];
+        surface.setChannel("mask", mask);
+        const auto valid = surface.vertexMask();
+        REQUIRE(valid.size() == size);
+        for (int c = 0; c < size.width; ++c) CHECK(int(valid(0, c)) == (values[c] == 255 ? 255 : 0));
+        const auto window = surface.vertexMask(cv::Rect(1, 0, 3, 1));
+        REQUIRE(window.size() == cv::Size(3, 1));
+        CHECK(cv::countNonZero(window) == 0);
+    }
+}
+
 TEST_CASE("right-angle rotation preserves rectangular edges and oversampled exclusions exactly")
 {
     auto points = makePlanarGrid(3, 5);

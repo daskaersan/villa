@@ -485,7 +485,8 @@ public:
     MaskedVertices maskedVertices;
     // Present when the editor grid is expressed in a different frame from the stored XYZ.
     bool hasTransformedCoordinates = false;
-    // Per-vertex input mask using the store's reduction for oversampled masks.
+    // Per-vertex validity (255/0) from the input mask by the store's rule: a vertex
+    // is valid only if every mask pixel it covers is 255 (at any whole-multiple scale).
     cv::Mat_<uint8_t> vertexMask();
     cv::Mat_<uint8_t> vertexMask(const cv::Rect& rectangle);
     // Retain coordinates behind the mask only when writing a surface.

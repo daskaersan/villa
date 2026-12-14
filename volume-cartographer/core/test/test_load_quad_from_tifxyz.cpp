@@ -13,6 +13,7 @@
 #include <random>
 #include <stdexcept>
 #include <string>
+#include <vector>
 
 namespace fs = std::filesystem;
 
@@ -57,6 +58,46 @@ TEST_CASE("load_quad_from_tifxyz: a negative coordinate marks the vertex invalid
     CHECK(points(0, 1) == cv::Vec3f(-1, -1, -1));
     CHECK(points(1, 0) == cv::Vec3f(-1, -1, -1));
     CHECK(points(1, 1) == cv::Vec3f(4, 4, 4));
+    fs::remove_all(dir);
+}
+
+TEST_CASE("load_quad_from_tifxyz: partial mask values hide a vertex and keep its coordinates for saving (#2482)")
+{
+    // One mask rule for loading and for vertexMask(): only 255 keeps a vertex, at
+    // grid size and oversampled alike. A partly opaque pixel (1/128/254) hides the
+    // vertex, and its stored XYZ must survive pointsForStorage() (i.e. a save).
+    const auto dir = fs::temp_directory_path() / ("vc_partial_mask_" + std::to_string(std::random_device{}()));
+    fs::create_directories(dir);
+    const float x[] = {1, 2, 3, 4}, y[] = {5, 6, 7, 8}, z[] = {9, 10, 11, 12};
+    vcr::sources::writeTiff(dir / "x.tif", x, "<f4", 2, 2);
+    vcr::sources::writeTiff(dir / "y.tif", y, "<f4", 2, 2);
+    vcr::sources::writeTiff(dir / "z.tif", z, "<f4", 2, 2);
+    std::ofstream(dir / "meta.json") << R"({"scale": [1.0, 1.0], "uuid": "partial"})";
+    for (const int factor : {1, 2}) {
+        CAPTURE(factor);
+        const uint8_t values[] = {255, 128, 254, 1};
+        std::vector<uint8_t> mask(std::size_t(4 * factor * factor), 255);
+        for (int r = 0; r < 2 * factor; ++r)
+            for (int c = 0; c < 2 * factor; ++c)
+                if (r % factor == factor - 1 && c % factor == factor - 1)
+                    mask[std::size_t(r * 2 * factor + c)] = values[(r / factor) * 2 + c / factor];
+        vcr::sources::writeTiff(dir / "mask.tif", mask.data(), "|u1", 2 * factor, 2 * factor);
+
+        const auto qs = load_quad_from_tifxyz(dir);
+        const auto& points = *qs->rawPointsPtr();
+        const auto valid = qs->vertexMask();
+        REQUIRE(valid.size() == cv::Size(2, 2));
+        CHECK(int(valid(0, 0)) == 255);
+        CHECK(points(0, 0) == cv::Vec3f(1, 5, 9));
+        for (const cv::Point cell : {cv::Point(1, 0), cv::Point(0, 1), cv::Point(1, 1)}) {
+            CHECK(int(valid(cell)) == 0);
+            CHECK(points(cell) == cv::Vec3f(-1, -1, -1));
+        }
+        const auto stored = qs->pointsForStorage();
+        CHECK(stored(0, 1) == cv::Vec3f(2, 6, 10));
+        CHECK(stored(1, 0) == cv::Vec3f(3, 7, 11));
+        CHECK(stored(1, 1) == cv::Vec3f(4, 8, 12));
+    }
     fs::remove_all(dir);
 }
 
