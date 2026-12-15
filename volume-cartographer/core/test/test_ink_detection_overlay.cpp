@@ -6,6 +6,7 @@
 #include "vc/ui/VCCollection.hpp"
 #include "SurfaceCatalog.hpp"
 #include "overlays/InkDetectionOverlayController.hpp"
+#include "ExternalHoleFill.hpp"
 #include "vc/core/types/Volume.hpp"
 #include <nlohmann/json.hpp>
 #include <vc_reader/zarr.hpp>
@@ -639,4 +640,59 @@ TEST_CASE("inpaint support flags are drawn on their own vertices under a non-aff
     CHECK(!unsupported.front().contains(vertexToScene(1, 1)));
     CHECK(!unsupported.front().contains(vertexToScene(1, 2)));
     CHECK(!unsupported.front().contains(vertexToScene(2, 0)));
+}
+
+TEST_CASE("external hole fill codes are drawn on their own vertices: fills blue, QA-flagged fills red")
+{
+    if (qEnvironmentVariableIsEmpty("QT_QPA_PLATFORM")) {
+        qputenv("QT_QPA_PLATFORM", "offscreen");
+    }
+    int argc = 0;
+    QApplication app(argc, nullptr);
+    CState state;
+
+    cv::Mat_<cv::Vec3f> points(3, 3);
+    for (int r = 0; r < 3; ++r)
+        for (int c = 0; c < 3; ++c)
+            points(r, c) = cv::Vec3f(float(c), float(r), 5.0f);
+    points(1, 1) = cv::Vec3f(-1.0f, -1.0f, -1.0f);
+    auto surface = std::make_shared<QuadSurface>(points, cv::Vec2f(1.0f, 1.0f));
+    surface->id = "holefill-surface";
+
+    SupportProbeOverlay overlay(&state);
+    state.setSurface("segmentation", surface, false, false);
+    CHECK(overlay.options().empty()); // no channel: the overlay list is unchanged
+
+    cv::Mat_<uint8_t> codes(3, 3, uint8_t(vc3d::holefill::UNTOUCHED));
+    codes(0, 0) = vc3d::holefill::FILLED;
+    codes(2, 1) = vc3d::holefill::FLAGGED;
+    codes(1, 1) = vc3d::holefill::NOT_FOUND; // still missing: not drawn
+    surface->setChannel(vc3d::holefill::CHANNEL, codes);
+    state.setSurface("segmentation", nullptr, false, false);
+    state.setSurface("segmentation", surface, false, false);
+    REQUIRE(overlay.options().size() == 1);
+    CHECK(overlay.options().front().surfaceChannel == vc3d::holefill::CHANNEL);
+    overlay.setSelectedPath(overlay.options().front().localPath);
+
+    SupportFakeViewer viewer;
+    viewer.setCurrentSurface(surface);
+    const auto primitives = overlay.primitivesFor(&viewer);
+    const cv::Vec3f center = surface->center();
+    auto vertexToScene = [&](int row, int col) {
+        return viewer.surfaceCoordsToScene(float(col) - center[0], float(row) - center[1]);
+    };
+    std::vector<QPainterPath> filled;
+    std::vector<QPainterPath> flagged;
+    for (const auto& primitive : primitives) {
+        const auto* path = std::get_if<ViewerOverlayControllerBase::PainterPathPrimitive>(&primitive);
+        REQUIRE(path != nullptr);
+        (path->style.brushColor.blue() == 255 ? filled : flagged).push_back(path->path);
+    }
+    REQUIRE(filled.size() == 1);
+    REQUIRE(flagged.size() == 1);
+    CHECK(filled.front().contains(vertexToScene(0, 0)));
+    CHECK(!filled.front().contains(vertexToScene(0, 1)));
+    CHECK(flagged.front().contains(vertexToScene(2, 1)));
+    CHECK(!flagged.front().contains(vertexToScene(1, 1)));
+    CHECK(!flagged.front().contains(vertexToScene(2, 2)));
 }

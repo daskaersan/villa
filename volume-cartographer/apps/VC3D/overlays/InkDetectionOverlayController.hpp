@@ -81,7 +81,8 @@ private:
     };
 
     void loadSelectedImage();
-    static Option inpaintSupportOption();
+    // Options drawn from per-vertex flag channels of the active surface.
+    static std::vector<Option> surfaceChannelOptions();
     void refreshSurfaceChannelOption();
     QImage applyImageFlips(const QImage& image) const;
     QImage renderSingleChannelImage(const cv::Mat_<uint8_t>& scalar,
