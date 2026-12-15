@@ -1,0 +1,10 @@
+{
+ "format": "tifxyz",
+ "type": "seg",
+ "scale": [
+  0.05,
+  0.05
+ ],
+ "uuid": "w022",
+ "source": "PHercParis4 spiral-output-generation-19 (tifxyz_normalized, level-2 coords), winding id 22, rows 85:889 cols 55592:55745, windings.tif == id"
+}

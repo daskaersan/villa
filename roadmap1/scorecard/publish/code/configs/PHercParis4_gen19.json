@@ -1,0 +1,69 @@
+{
+ "fit": "PHercParis4_gen19",
+ "title": "PHercParis4 (Scroll 1) spiral fit gen-19, windings with text-segment truth",
+ "source": "organisers' atlas segment PHercParis4/segments/20260926044226-spiral-output-generation-19 (tifxyz_normalized + spiral-fit/windings.tif, per-winding crops as opt2 p4_prep.py); level 2 (9.6 um) of volume 20260411134726",
+ "license": "Vesuvius Challenge open data (organisers' terms); only derived per-winding numbers and per-cell maps are published here",
+ "attribution": "Spiral fit: Vesuvius Challenge organisers (generation 19). Truth from the organisers' 2026 re-traces of Scroll 1 text segments 5753_-3/_-2/_-1/_0 and 20230702185753_v14, 20231005123336_v2, 20231210121321_v8.",
+ "s1_status": "validated off-papyrus measure here: S1 ranked off-papyrus cells vs right-sheet cells with AUC 0.92 on never-scored windings w018-w020 (opt2 round 2; control 0.49). The ok/check/likely-off cut points come from PHerc0211; with them S1 flags few right cells but misses part of the off-papyrus cells (see the S1 columns of the truth table). S1 does not see hops onto a neighbouring sheet. S1 computed for w018-w022 only (compute budget); w035/w041 have truth but no S1 (m7 profiles only, for the off-papyrus/wrong-sheet split).",
+ "thresholds": "/home/user/r1/scorecard/code/s1_thresholds_0211.json",
+ "s1_dir": "/home/user/r1/scorecard/runs/p4",
+ "prof_dir": "/home/user/r1/scorecard/runs/p4prof",
+ "windings_total": 126,
+ "truth_units": [
+  {
+   "unit": "5753_-3",
+   "winding": "w018",
+   "kind": "npz",
+   "path": "/home/user/r1/scorecard/runs/p4truth/5753_-3/w018.npz"
+  },
+  {
+   "unit": "5753_-2",
+   "winding": "w019",
+   "kind": "npz",
+   "path": "/home/user/r1/scorecard/runs/p4truth/5753_-2/w019.npz"
+  },
+  {
+   "unit": "5753_-1",
+   "winding": "w020",
+   "kind": "npz",
+   "path": "/home/user/r1/scorecard/runs/p4truth/5753_-1/w020.npz"
+  },
+  {
+   "unit": "5753_0",
+   "winding": "w021",
+   "kind": "npz",
+   "path": "/home/user/r1/scorecard/runs/p4truth/5753_0/w021.npz"
+  },
+  {
+   "unit": "v14",
+   "winding": "w021",
+   "kind": "npz",
+   "path": "/home/user/r1/scorecard/runs/p4truth/20230702185753_v14/w021.npz"
+  },
+  {
+   "unit": "v14",
+   "winding": "w022",
+   "kind": "npz",
+   "path": "/home/user/r1/scorecard/runs/p4truth/20230702185753_v14/w022.npz"
+  },
+  {
+   "unit": "v8",
+   "winding": "w035",
+   "kind": "npz",
+   "path": "/home/user/r1/scorecard/runs/p4truth/20231210121321_v8/w035.npz"
+  },
+  {
+   "unit": "v2",
+   "winding": "w041",
+   "kind": "npz",
+   "path": "/home/user/r1/scorecard/runs/p4truth/20231005123336_v2/w041.npz"
+  }
+ ],
+ "notes": [
+  "Reproduction check (same code, exact fit cells): S1 AUC off-papyrus-hop vs right on w018/w019/w020 = 0.926/0.940/0.904, identical to opt2's confirmatory result; w021 0.867 (5753_0) / 0.816 (v14), w022 0.888.",
+  "The 5753 rows are four neighbouring turns of one 2023 segment family; they are not independent samples of the whole scroll.",
+  "v8 (w035) and v2 (w041): opt2's audit found no clear papyrus peak along these two re-traced text sheets (possible misregistration). Their high wrong-sheet shares (54-59%) may partly be errors of the reference, not the fit. Read them as upper bounds.",
+  "Extra context, not part of this card's frozen units: the hop-detector step (roadmaps/r1/hop-detector) used Scroll 1 text segment 20231007101619 as truth on gen-19 w036-w040: 49,780 wrong-sheet vs 343,226 right-sheet cells among on-papyrus cells (about 13% wrong sheet; off-papyrus cells were excluded there).",
+  "Wrong-sheet share is known only on the 7 truth windings above; for the other ~119 windings of this fit it is unknown."
+ ]
+}

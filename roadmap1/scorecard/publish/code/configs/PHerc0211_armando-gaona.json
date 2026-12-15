@@ -1,0 +1,44 @@
+{
+ "fit": "PHerc0211_armando-gaona",
+ "title": "PHerc0211 spiral fit (armando-gaona), z 8000-9000",
+ "source": "github armando-gaona/pherc0211-first-letters-free-compute @ 7b63279f, meshes/w010-w129 (120 windings); volume 20250821151803 (9.362 um)",
+ "license": "fit meshes MIT (Armando Gaona de Stefani)",
+ "attribution": "Spiral fit by Armando Gaona de Stefani. Truth from the organisers' text-bearing segment PHerc0211/segments/20261028201525-crop1711-lines123-v9 (via next-steps/opt2/overlay).",
+ "s1_status": "the S1 thresholds were SET on this fit (80th/90th percentile of S1 on right-wrap cells of w037-w040, opt2 dev), so the S1 numbers here are a carried-over rule, not an independent validated measure; the truth rows for w037-w040 are in-sample for S1. S1 does not see hops onto a neighbouring sheet.",
+ "thresholds": "/home/user/r1/scorecard/code/s1_thresholds_0211.json",
+ "s1_dir": "/home/user/r1/scorecard/runs/0211",
+ "windings_total": 120,
+ "truth_units": [
+  {
+   "unit": "crop1711-lines123-v9",
+   "winding": "w037",
+   "kind": "overlay",
+   "path": "/home/user/r1/scorecard/data/ov0211/w037"
+  },
+  {
+   "unit": "crop1711-lines123-v9",
+   "winding": "w038",
+   "kind": "overlay",
+   "path": "/home/user/r1/scorecard/data/ov0211/w038"
+  },
+  {
+   "unit": "crop1711-lines123-v9",
+   "winding": "w039",
+   "kind": "overlay",
+   "path": "/home/user/r1/scorecard/data/ov0211/w039"
+  },
+  {
+   "unit": "crop1711-lines123-v9",
+   "winding": "w040",
+   "kind": "overlay",
+   "path": "/home/user/r1/scorecard/data/ov0211/w040"
+  }
+ ],
+ "notes": [
+  "Reproduction check (same code, exact fit cells): S1 AUC off-papyrus-hop vs right on w037-w040 pooled 0.866 (opt2 dev reported 0.87); per winding 0.91/0.86/0.90/0.76. In-sample: this is where S1 was chosen.",
+  "On w038 and w040 S1 also flags 42% and 88% of the right-sheet cells: the cut points were set on the fit's own 'right-wrap' cells (opt2 drift flag), not on these text-truth labels, and these two windings sit in a stretch where the predicted papyrus signal is weak everywhere. There the classes say 'poor papyrus signal here', not 'this cell is off'.",
+  "Outer windings w100-w129 (42% of all cells): 0.5% on papyrus, 64% 'can't tell' (no predicted papyrus surface within 40 vx), 34% likely off. The fit very likely runs past the papyrus there (or the m7 prediction has no coverage; not checked which). w010-w099 alone: on papyrus 59%, check 15%, likely off 24%, can't tell 3%.",
+  "Truth exists only for w037-w040 (one text segment, 1.5 turns, z 8000-9000 region). For the other 116 windings the wrong-sheet share is unknown and the share on papyrus is the carried-over rule only.",
+  "S1 for w081-w129 was computed in a second run (same code and thresholds) after a disk-full abort of the first run; w010-w080 resumed from a checkpoint after a machine restart."
+ ]
+}

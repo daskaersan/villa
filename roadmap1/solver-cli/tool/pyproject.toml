@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vc-holefill"
+version = "0.1.0"
+description = "Fill enclosed holes in Vesuvius Challenge tifxyz sheet meshes with a global (all-sheets-at-once) solver"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.24", "scipy>=1.10", "pyamg>=5.0", "tifffile", "requests", "numcodecs"]
+
+[project.optional-dependencies]
+render = ["pillow"]
+test = ["pytest"]
+
+[project.scripts]
+vc-holefill = "vc_holefill.cli:main"
+
+[tool.setuptools]
+packages = ["vc_holefill"]

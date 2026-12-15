@@ -1,0 +1,180 @@
+{
+ "fit": "PHercParis4_gen19",
+ "title": "PHercParis4 (Scroll 1) spiral fit gen-19, windings with text-segment truth",
+ "source": "organisers' atlas segment PHercParis4/segments/20260926044226-spiral-output-generation-19 (tifxyz_normalized + spiral-fit/windings.tif, per-winding crops as opt2 p4_prep.py); level 2 (9.6 um) of volume 20260411134726",
+ "license": "Vesuvius Challenge open data (organisers' terms); only derived per-winding numbers and per-cell maps are published here",
+ "attribution": "Spiral fit: Vesuvius Challenge organisers (generation 19). Truth from the organisers' 2026 re-traces of Scroll 1 text segments 5753_-3/_-2/_-1/_0 and 20230702185753_v14, 20231005123336_v2, 20231210121321_v8.",
+ "s1_status": "validated off-papyrus measure here: S1 ranked off-papyrus cells vs right-sheet cells with AUC 0.92 on never-scored windings w018-w020 (opt2 round 2; control 0.49). The ok/check/likely-off cut points come from PHerc0211; with them S1 flags few right cells but misses part of the off-papyrus cells (see the S1 columns of the truth table). S1 does not see hops onto a neighbouring sheet. S1 computed for w018-w022 only (compute budget); w035/w041 have truth but no S1 (m7 profiles only, for the off-papyrus/wrong-sheet split).",
+ "notes": [
+  "Reproduction check (same code, exact fit cells): S1 AUC off-papyrus-hop vs right on w018/w019/w020 = 0.926/0.940/0.904, identical to opt2's confirmatory result; w021 0.867 (5753_0) / 0.816 (v14), w022 0.888.",
+  "The 5753 rows are four neighbouring turns of one 2023 segment family; they are not independent samples of the whole scroll.",
+  "v8 (w035) and v2 (w041): opt2's audit found no clear papyrus peak along these two re-traced text sheets (possible misregistration). Their high wrong-sheet shares (54-59%) may partly be errors of the reference, not the fit. Read them as upper bounds.",
+  "Extra context, not part of this card's frozen units: the hop-detector step (roadmaps/r1/hop-detector) used Scroll 1 text segment 20231007101619 as truth on gen-19 w036-w040: 49,780 wrong-sheet vs 343,226 right-sheet cells among on-papyrus cells (about 13% wrong sheet; off-papyrus cells were excluded there).",
+  "Wrong-sheet share is known only on the 7 truth windings above; for the other ~119 windings of this fit it is unknown."
+ ],
+ "thresholds": {
+  "check": -91.43406577697714,
+  "likely_off": -49.33514865434467,
+  "origin": "PHerc0211 dev right-wrap cells, 80th/90th pct (opt2)"
+ },
+ "windings_with_s1": 5,
+ "windings_total": 126,
+ "cells_with_s1": 456655,
+ "pooled": {
+  "share_on_papyrus": 0.8029,
+  "share_check": 0.1131,
+  "share_likely_off": 0.0802,
+  "share_cant_tell": 0.0039
+ },
+ "windings": [
+  {
+   "winding": "w018",
+   "s1_cells": 80575,
+   "share_on_papyrus": 0.8002,
+   "share_check": 0.1324,
+   "share_likely_off": 0.0632,
+   "share_cant_tell": 0.0042
+  },
+  {
+   "winding": "w019",
+   "s1_cells": 86143,
+   "share_on_papyrus": 0.817,
+   "share_check": 0.121,
+   "share_likely_off": 0.0582,
+   "share_cant_tell": 0.0039
+  },
+  {
+   "winding": "w020",
+   "s1_cells": 90960,
+   "share_on_papyrus": 0.8249,
+   "share_check": 0.1003,
+   "share_likely_off": 0.0708,
+   "share_cant_tell": 0.004
+  },
+  {
+   "winding": "w021",
+   "s1_cells": 95851,
+   "share_on_papyrus": 0.7981,
+   "share_check": 0.111,
+   "share_likely_off": 0.0873,
+   "share_cant_tell": 0.0036
+  },
+  {
+   "winding": "w022",
+   "s1_cells": 103126,
+   "share_on_papyrus": 0.7782,
+   "share_check": 0.1046,
+   "share_likely_off": 0.1134,
+   "share_cant_tell": 0.0038
+  }
+ ],
+ "truth_units": [
+  {
+   "unit": "5753_-3",
+   "winding": "w018",
+   "labelled": 63088,
+   "right": 0.7557,
+   "hop": 0.2443,
+   "wrong_sheet_known": 0.0039,
+   "wrong_sheet_probable": 0.1221,
+   "off_papyrus": 0.1182,
+   "wrong_sheet_total": 0.1261,
+   "s1_flags_offpapyrus": 0.6805,
+   "s1_flags_right": 0.0331,
+   "s1_flags_wrongsheet": 0.3759
+  },
+  {
+   "unit": "5753_-2",
+   "winding": "w019",
+   "labelled": 66154,
+   "right": 0.7648,
+   "hop": 0.2352,
+   "wrong_sheet_known": 0.0028,
+   "wrong_sheet_probable": 0.117,
+   "off_papyrus": 0.1155,
+   "wrong_sheet_total": 0.1198,
+   "s1_flags_offpapyrus": 0.6669,
+   "s1_flags_right": 0.0251,
+   "s1_flags_wrongsheet": 0.4033
+  },
+  {
+   "unit": "5753_-1",
+   "winding": "w020",
+   "labelled": 70491,
+   "right": 0.7433,
+   "hop": 0.2567,
+   "wrong_sheet_known": 0.0025,
+   "wrong_sheet_probable": 0.1378,
+   "off_papyrus": 0.1164,
+   "wrong_sheet_total": 0.1403,
+   "s1_flags_offpapyrus": 0.6723,
+   "s1_flags_right": 0.026,
+   "s1_flags_wrongsheet": 0.2974
+  },
+  {
+   "unit": "5753_0",
+   "winding": "w021",
+   "labelled": 75209,
+   "right": 0.7676,
+   "hop": 0.2324,
+   "wrong_sheet_known": 0.0033,
+   "wrong_sheet_probable": 0.1337,
+   "off_papyrus": 0.0955,
+   "wrong_sheet_total": 0.137,
+   "s1_flags_offpapyrus": 0.7404,
+   "s1_flags_right": 0.0362,
+   "s1_flags_wrongsheet": 0.3372
+  },
+  {
+   "unit": "v14",
+   "winding": "w021",
+   "labelled": 64502,
+   "right": 0.662,
+   "hop": 0.338,
+   "wrong_sheet_known": 0.0295,
+   "wrong_sheet_probable": 0.1889,
+   "off_papyrus": 0.1196,
+   "wrong_sheet_total": 0.2184,
+   "s1_flags_offpapyrus": 0.6951,
+   "s1_flags_right": 0.0589,
+   "s1_flags_wrongsheet": 0.3031
+  },
+  {
+   "unit": "v14",
+   "winding": "w022",
+   "labelled": 69316,
+   "right": 0.7077,
+   "hop": 0.2923,
+   "wrong_sheet_known": 0.0432,
+   "wrong_sheet_probable": 0.1267,
+   "off_papyrus": 0.1224,
+   "wrong_sheet_total": 0.1699,
+   "s1_flags_offpapyrus": 0.7053,
+   "s1_flags_right": 0.0413,
+   "s1_flags_wrongsheet": 0.4653
+  },
+  {
+   "unit": "v8",
+   "winding": "w035",
+   "labelled": 92753,
+   "right": 0.3543,
+   "hop": 0.6457,
+   "wrong_sheet_known": 0.2128,
+   "wrong_sheet_probable": 0.3233,
+   "off_papyrus": 0.1096,
+   "wrong_sheet_total": 0.5361
+  },
+  {
+   "unit": "v2",
+   "winding": "w041",
+   "labelled": 87365,
+   "right": 0.323,
+   "hop": 0.677,
+   "wrong_sheet_known": 0.2279,
+   "wrong_sheet_probable": 0.3617,
+   "off_papyrus": 0.0874,
+   "wrong_sheet_total": 0.5897
+  }
+ ],
+ "definitions": "PREREG.md (sha256 e7ca9880...) in roadmaps/r1/scorecard/"
+}

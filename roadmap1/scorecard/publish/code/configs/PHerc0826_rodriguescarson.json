@@ -1,0 +1,15 @@
+{
+ "fit": "PHerc0826_rodriguescarson",
+ "title": "PHerc0826 spiral fit (rodriguescarson), window z 8928-9728",
+ "source": "Hugging Face rodriguescarson/eligible-scroll-spiral-fits @ 63c641ba, 2026-09-15_PHerc0826_slice-8928-9728_0-patch/meshes/fitted (w001-w089); volume 20250821151701 (9.362 um)",
+ "license": "fit meshes CC BY-NC 4.0 (rodriguescarson). Only derived per-winding numbers and per-cell maps are published here; no mesh geometry",
+ "attribution": "Spiral fit by rodriguescarson (Hugging Face). S1 per-cell values reused unchanged from next-steps/opt2/overlay0826 (computed 2026-12-13).",
+ "s1_status": "thresholds carried over from PHerc0211 (same scanner settings), NOT validated on PHerc0826: no text-bearing segment overlaps this window. On Paris 4 the S1 ranking was validated (AUC 0.92); with these thresholds it gave few false flags there but caught only about half of the off-sheet cells. S1 does not see hops onto a neighbouring sheet.",
+ "thresholds": "/home/user/r1/scorecard/code/s1_thresholds_0211.json",
+ "overlay_dir": "/home/user/r1/scorecard/data/ov0826",
+ "windings_total": 89,
+ "truth_units": [],
+ "notes": [
+  "No text-bearing segment overlaps this window: hop rates and the wrong-sheet share are unknown, and S1 itself is not validated on this scroll."
+ ]
+}
