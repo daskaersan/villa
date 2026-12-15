@@ -123,6 +123,8 @@ set(srcs
     CommandLaunchError.hpp
     FiberSaveBatchTracker.hpp
     GrowPatchSeedDialog.cpp
+    ExternalHoleFill.cpp
+    ExternalHoleFill.hpp
     SegmentationCommandHandler.cpp
     SegmentationCommandHandler.hpp
     volume_viewers/annotation_tools/SameWrapAnnotationTool.cpp

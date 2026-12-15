@@ -5,6 +5,7 @@
 #include <memory>
 
 class QCheckBox;
+class QLineEdit;
 class QSpinBox;
 
 class SettingsDialog : public QDialog, private Ui_VCSettingsDlg
@@ -22,4 +23,5 @@ class SettingsDialog : public QDialog, private Ui_VCSettingsDlg
 
         QCheckBox* _remoteCacheDelta3dCheckBox{nullptr};
         QCheckBox* _renderCudaCheckBox{nullptr};
+        QLineEdit* _holeFillCommandEdit{nullptr};
 };

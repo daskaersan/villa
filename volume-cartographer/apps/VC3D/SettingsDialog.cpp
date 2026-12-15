@@ -11,8 +11,11 @@
 #include <QCheckBox>
 #include <QComboBox>
 #include <QFileDialog>
+#include <QFormLayout>
 #include <QGridLayout>
+#include <QGroupBox>
 #include <QLabel>
+#include <QLineEdit>
 #include <QMessageBox>
 #include <QPushButton>
 #include <QSettings>
@@ -83,6 +86,16 @@ SettingsDialog::SettingsDialog(QWidget *parent)
             });
 
     setupCacheActionControls();
+    // Off unless set: the command behind the surface menu's "Fill Holes (external solver)...".
+    auto* toolsGroup = new QGroupBox(tr("External tools"), this);
+    auto* toolsForm = new QFormLayout(toolsGroup);
+    _holeFillCommandEdit = new QLineEdit(settings.value(tools::EXTERNAL_HOLEFILL_COMMAND).toString(), toolsGroup);
+    _holeFillCommandEdit->setPlaceholderText(tr("off; e.g. vc-holefill"));
+    _holeFillCommandEdit->setToolTip(tr("Adds \"Fill Holes (external solver)...\" to the surface menu: it runs "
+                                        "<command> fill <surface> <output> [arguments] and applies the result. "
+                                        "Empty turns it off."));
+    toolsForm->addRow(tr("Hole fill command:"), _holeFillCommandEdit);
+    mainVBox->insertWidget(mainVBox->indexOf(buttonBox), toolsGroup);
     _remoteCacheDelta3dCheckBox->setChecked(settings.value(
         perf::REMOTE_CACHE_DELTA3D,
         perf::REMOTE_CACHE_DELTA3D_DEFAULT).toBool());
@@ -176,6 +189,10 @@ void SettingsDialog::accept()
 #ifdef VC_READER_CUDA
     settings.setValue(perf::RENDER_CUDA, _renderCudaCheckBox->isChecked());
 #endif
+    if (const auto command = _holeFillCommandEdit->text().trimmed(); command.isEmpty())
+        settings.remove(tools::EXTERNAL_HOLEFILL_COMMAND);
+    else
+        settings.setValue(tools::EXTERNAL_HOLEFILL_COMMAND, command);
     settings.setValue(perf::REMOTE_CACHE_MAX_GIB, spinRemoteCacheMaximumGiB->value());
     settings.setValue(perf::REMOTE_CACHE_MIN_FREE_GIB, spinRemoteCacheMinimumFreeGiB->value());
     settings.sync();

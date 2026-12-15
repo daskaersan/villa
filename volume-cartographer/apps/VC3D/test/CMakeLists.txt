@@ -217,6 +217,26 @@ add_test(NAME vc_settings COMMAND test_vc_settings)
 vc_register_test_target(test_vc_settings)
 vc_register_ctest(vc_settings test_vc_settings)
 
+add_executable(test_external_holefill
+    test_external_holefill.cpp
+    ${PROJECT_SOURCE_DIR}/apps/VC3D/ExternalHoleFill.cpp
+    ${PROJECT_SOURCE_DIR}/apps/VC3D/ExternalHoleFill.hpp)
+
+set_target_properties(test_external_holefill PROPERTIES
+    AUTOMOC ON AUTOUIC OFF AUTORCC OFF)
+
+target_include_directories(test_external_holefill PRIVATE
+    ${PROJECT_SOURCE_DIR}/apps/VC3D)
+
+target_link_libraries(test_external_holefill PRIVATE
+    vc_core
+    Qt6::Core
+    Qt6::Test)
+
+add_test(NAME external_holefill COMMAND test_external_holefill)
+vc_register_test_target(test_external_holefill)
+vc_register_ctest(external_holefill test_external_holefill)
+
 add_executable(test_unified_browser_dialog
     test_unified_browser_dialog.cpp
     ${PROJECT_SOURCE_DIR}/apps/VC3D/UnifiedBrowserDialog.cpp

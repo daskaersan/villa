@@ -12,6 +12,7 @@
 #include "volume_viewers/CChunkedVolumeViewer.hpp"
 #include "elements/DropdownChecklistButton.hpp"
 #include "VCSettings.hpp"
+#include "ExternalHoleFill.hpp"
 
 #include "vc/core/types/Volume.hpp"
 #include "vc/core/util/QuadSurface.hpp"
@@ -532,6 +533,9 @@ void SurfacePanelController::showContextMenu(const QPoint& pos)
     addToolAction(tr("Convert to OBJ"), usable, &SurfacePanelController::convertToObjRequested);
     addToolAction(tr("Lasagna Vis as OBJ"), usable, &SurfacePanelController::visLasagnaObjRequested);
     addToolAction(tr("Crop bounds to valid region"), usable, &SurfacePanelController::cropBoundsRequested);
+    if (!vc3d::holefill::configuredCommand().isEmpty()) {
+        addToolAction(tr("Fill Holes (external solver)..."), usable, &SurfacePanelController::externalHoleFillRequested);
+    }
 
     QMenu* flipMenu = contextMenu.addMenu(tr("Flip Surface"));
     flipMenu->setEnabled(usable);

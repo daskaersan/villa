@@ -326,6 +326,11 @@ namespace neighbor_copy {
 namespace tools {
     constexpr auto GROW_TRACK_VENV = "tools/grow_track_venv";
     constexpr auto GROW_TRACK_VENV_DEFAULT = "";
+    // Optional external hole filler (ExternalHoleFill.hpp), e.g. "vc-holefill".
+    // Empty (the default) leaves it off and the surface menu unchanged.
+    constexpr auto EXTERNAL_HOLEFILL_COMMAND = "tools/external_holefill_command";
+    // Arguments last used after `fill <in> <out>`, e.g. "--scroll PHerc0139".
+    constexpr auto EXTERNAL_HOLEFILL_ARGS = "tools/external_holefill_args";
 }
 
 // -----------------------------------------------------------------------------

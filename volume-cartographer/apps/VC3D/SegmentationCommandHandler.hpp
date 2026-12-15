@@ -179,6 +179,8 @@ public slots:
     void onGrowSegmentFromSegment(const std::string& segmentId);
     void onConvertToObj(const std::string& segmentId);
     void onCropSurfaceToValidRegion(const std::string& segmentId);
+    // Fill the surface's holes with the configured external command (ExternalHoleFill.hpp).
+    void onExternalHoleFill(const std::string& segmentId);
     void onFlipSurface(const std::string& segmentId, bool flipU);
     void onRotateSurface(const std::string& segmentId);
     void onAlphaCompRefine(const std::string& segmentId);

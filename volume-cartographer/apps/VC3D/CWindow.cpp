@@ -2863,6 +2863,10 @@ void CWindow::CreateWidgets(void)
             this, [this](const QString& segmentId) {
                 _segmentationCommandHandler->onCropSurfaceToValidRegion(segmentId.toStdString());
             });
+    connect(_surfacePanel.get(), &SurfacePanelController::externalHoleFillRequested,
+            this, [this](const QString& segmentId) {
+                _segmentationCommandHandler->onExternalHoleFill(segmentId.toStdString());
+            });
     connect(_surfacePanel.get(), &SurfacePanelController::flipURequested,
             this, [this](const QString& segmentId) {
                 _segmentationCommandHandler->onFlipSurface(segmentId.toStdString(), true);

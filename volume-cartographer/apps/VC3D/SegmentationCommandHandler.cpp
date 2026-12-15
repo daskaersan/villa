@@ -5,6 +5,7 @@
 #include "SurfacePanelController.hpp"
 #include "SurfaceCatalog.hpp"
 #include "VCSettings.hpp"
+#include "ExternalHoleFill.hpp"
 #include "OpenDataNormalGrids.hpp"
 #include "OpenDataResourceSelection.hpp"
 #include <vc_object_store/Uuid.hpp>
@@ -46,6 +47,7 @@
 #include <QProgressDialog>
 #include <QPointer>
 #include <QTimer>
+#include <QTemporaryDir>
 #include <QTemporaryFile>
 #include <QVector>
 #include <QSpinBox>
@@ -1716,6 +1718,82 @@ bool SegmentationCommandHandler::cropSurfaceToValidRegion(const std::string& seg
             .arg(roi.y),
         5000);
     return true;
+}
+
+void SegmentationCommandHandler::onExternalHoleFill(const std::string& segmentId)
+{
+    const QStringList command = vc3d::holefill::configuredCommand();
+    if (command.isEmpty()) return;
+    auto* surface = requireSurfaceAndRunner(segmentId, true);
+    if (!surface) return;
+
+    QSettings settings(vc3d::settingsFilePath(), QSettings::IniFormat);
+    bool accepted = false;
+    const QString extra = QInputDialog::getText(
+        _parentWidget, tr("Fill Holes (external solver)"),
+        tr("Runs: %1 fill <surface> <output> [arguments]\n"
+           "The surface is written in the current volume's voxels; the arguments must name that volume "
+           "(e.g. --scroll PHerc0139 --workers 2).\nArguments:").arg(command.join(QLatin1Char(' '))),
+        QLineEdit::Normal, settings.value(vc3d::settings::tools::EXTERNAL_HOLEFILL_ARGS).toString(), &accepted);
+    if (!accepted) return;
+    settings.setValue(vc3d::settings::tools::EXTERNAL_HOLEFILL_ARGS, extra);
+
+    auto work = std::make_shared<QTemporaryDir>(QDir::temp().filePath(QStringLiteral("vc3d_holefill_XXXXXX")));
+    const QString in = work->filePath(QStringLiteral("in.tifxyz"));
+    const QString out = work->filePath(QStringLiteral("out.tifxyz"));
+    try {
+        if (!work->isValid()) throw std::runtime_error("cannot create a temporary directory");
+        vc3d::holefill::writeInput(*surface, in.toStdString());
+    } catch (const std::exception& error) {
+        QMessageBox::warning(_parentWidget, tr("Fill Holes"), QString::fromUtf8(error.what()));
+        return;
+    }
+
+    QPointer<SegmentationCommandHandler> guard(this);
+    auto connection = std::make_shared<QMetaObject::Connection>();
+    *connection = connect(_cmdRunner, &CommandLineToolRunner::toolFinished, this,
+                          [this, guard, connection, work, out, segmentId](CommandLineToolRunner::Tool tool, bool success,
+                                                                          const QString&, const QString&, bool) {
+        if (!guard) {
+            disconnect(*connection);
+            return;
+        }
+        if (tool != CommandLineToolRunner::Tool::CustomCommand) return;
+        disconnect(*connection);
+        // The runner's own completion handler reports a failure.
+        if (!success) return;
+        auto surf = activeSurface(segmentId);
+        if (!surf) {
+            QMessageBox::warning(_parentWidget, tr("Fill Holes"),
+                                 tr("Surface %1 is no longer selected; its fill was not applied.")
+                                     .arg(QString::fromStdString(segmentId)));
+            return;
+        }
+        if (_editingDestinationResolver && !_editingDestinationResolver(surf)) return;
+        vc3d::holefill::Applied applied;
+        try {
+            loadAllChannels(*surf);
+            applied = vc3d::holefill::applyOutput(*surf, out.toStdString());
+        } catch (const std::exception& error) {
+            QMessageBox::warning(_parentWidget, tr("Fill Holes"), QString::fromUtf8(error.what()));
+            return;
+        }
+        if (!publishSurface(surf.get(), tr("Fill Holes"))) return;
+        if (_state) _state->setSurface("segmentation", surf, false, false);
+        emit statusMessage(tr("Filled %1 cells of %2; %3 flagged by the solver's QA check (red in the "
+                              "\"Hole fill\" overlay; treat them as suspect)")
+                               .arg(applied.filled)
+                               .arg(QString::fromStdString(segmentId))
+                               .arg(applied.flagged),
+                           0);
+    });
+
+    if (!_cmdRunner->executeCustomCommand(command.front(), vc3d::holefill::arguments(command, in, out, extra),
+                                          tr("Fill Holes (external solver)"))) {
+        QObject::disconnect(*connection);
+        return;
+    }
+    emit statusMessage(tr("Filling holes of %1 with %2...").arg(QString::fromStdString(segmentId), command.front()), 0);
 }
 
 void SegmentationCommandHandler::onFlipSurface(const std::string& segmentId, bool flipU)

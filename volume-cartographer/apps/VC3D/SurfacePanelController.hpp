@@ -152,6 +152,7 @@ signals:
     void convertToObjRequested(const QString& segmentId);
     void visLasagnaObjRequested(const QString& segmentId);
     void cropBoundsRequested(const QString& segmentId);
+    void externalHoleFillRequested(const QString& segmentId);
     void slimFlattenRequested(const QString& segmentId);
     void alphaCompRefineRequested(const QString& segmentId);
     void statusMessageRequested(const QString& message, int timeoutMs);
