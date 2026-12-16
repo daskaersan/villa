@@ -91,8 +91,17 @@ void normalizeMaskChannel(cv::Mat& mask)
     }
 
     if (singleChannel.depth() != CV_8U) {
-        cv::Mat converted;
-        singleChannel.convertTo(converted, CV_8U);
+        // Quantize without moving any value across the validity threshold: only
+        // values >= 255 become 255 (a vertex is valid only at 255). Plain
+        // rounding would lift 254.6 to 255; NaN and negatives become 0.
+        cv::Mat_<double> values;
+        singleChannel.convertTo(values, CV_64F);
+        cv::Mat_<uint8_t> converted(values.size());
+        for (int r = 0; r < values.rows; ++r)
+            for (int c = 0; c < values.cols; ++c) {
+                const double v = values(r, c);
+                converted(r, c) = v >= 255 ? uint8_t{255} : !(v > 0) ? uint8_t{0} : uint8_t(std::min(254.0, std::floor(v)));
+            }
         singleChannel = converted;
     }
 

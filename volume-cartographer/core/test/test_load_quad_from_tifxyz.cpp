@@ -101,6 +101,38 @@ TEST_CASE("load_quad_from_tifxyz: partial mask values hide a vertex and keep its
     fs::remove_all(dir);
 }
 
+TEST_CASE("load_quad_from_tifxyz: float masks just below 255 hide the vertex in vertexMask too (#2482)")
+{
+    // Rounding a float mask to 8 bits must not lift 254.6 to 255: the loader and
+    // vertexMask() apply the same >= 255 rule to the typed values.
+    const auto dir = fs::temp_directory_path() / ("vc_float_mask_" + std::to_string(std::random_device{}()));
+    fs::create_directories(dir);
+    const float x[] = {1, 2, 3, 4, 5, 6}, y[] = {1, 2, 3, 4, 5, 6}, z[] = {1, 2, 3, 4, 5, 6};
+    vcr::sources::writeTiff(dir / "x.tif", x, "<f4", 1, 6);
+    vcr::sources::writeTiff(dir / "y.tif", y, "<f4", 1, 6);
+    vcr::sources::writeTiff(dir / "z.tif", z, "<f4", 1, 6);
+    std::ofstream(dir / "meta.json") << R"({"scale": [1.0, 1.0], "uuid": "floatmask"})";
+    const float values[] = {254.6f, 254.9f, 255.0f, 300.0f, 0.4f, 254.0f};
+    const bool expected[] = {false, false, true, true, false, false};
+    for (const int factor : {1, 2}) {
+        CAPTURE(factor);
+        std::vector<float> mask(std::size_t(6 * factor * factor), 255.0f);
+        for (int c = 0; c < 6; ++c) mask[std::size_t((factor - 1) * 6 * factor + c * factor)] = values[c];
+        vcr::sources::writeTiff(dir / "mask.tif", mask.data(), "<f4", factor, 6 * factor);
+        const auto qs = load_quad_from_tifxyz(dir);
+        const auto& points = *qs->rawPointsPtr();
+        const auto valid = qs->vertexMask();
+        REQUIRE(valid.size() == cv::Size(6, 1));
+        for (int c = 0; c < 6; ++c) {
+            CAPTURE(c);
+            CHECK((points(0, c) != cv::Vec3f(-1, -1, -1)) == expected[c]);
+            CHECK((valid(0, c) != 0) == expected[c]);
+        }
+        CHECK(cv::countNonZero(qs->channel("mask", SURF_CHANNEL_NORESIZE) == 255) == (factor == 1 ? 2 : 6 * factor * factor - 4));
+    }
+    fs::remove_all(dir);
+}
+
 TEST_CASE("load_quad_from_tifxyz: missing path throws")
 {
     CHECK_THROWS(load_quad_from_tifxyz("/__no__/__here__", 0));
