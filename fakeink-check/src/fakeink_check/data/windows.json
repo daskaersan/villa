@@ -1,0 +1,641 @@
+{
+ "s3": "https://vesuvius-challenge-open-data.s3.amazonaws.com/",
+ "rect_hw": [
+  960,
+  640
+ ],
+ "margin": 128,
+ "note": "window = [y-128, y+1088) x [x-128, x+768) of the level-0 surface volume (chunks nlay x 128 x 128 raw uint8); layers[0]:layers[1] kept",
+ "windows": [
+  {
+   "name": "donor_00",
+   "role": "donor",
+   "scroll": "PHerc0009B",
+   "vol": "PHerc0009B/segments/20250919125754-auto_grown_20250919055754487_inp_hr/surface-volumes/2.401um-0.35m-77keV-volume-20250820154339.zarr/0/",
+   "nlay": 109,
+   "yx": [
+    18111,
+    8834
+   ],
+   "layers": [
+    0,
+    109
+   ],
+   "sha256": "c473131d28959f0fde2722e39aaf817ba7254d8e45c50c99f372df7adc54a1c7",
+   "shape": [
+    109,
+    1216,
+    896
+   ]
+  },
+  {
+   "name": "donor_01",
+   "role": "donor",
+   "scroll": "PHerc0009B",
+   "vol": "PHerc0009B/segments/20250919125754-auto_grown_20250919055754487_inp_hr/surface-volumes/2.401um-0.35m-77keV-volume-20250820154339.zarr/0/",
+   "nlay": 109,
+   "yx": [
+    21091,
+    11223
+   ],
+   "layers": [
+    0,
+    109
+   ],
+   "sha256": "c45b4f833d5bbc0166e803561aa16aedd555fc4819de9193082ebe0950a6d4f0",
+   "shape": [
+    109,
+    1216,
+    896
+   ]
+  },
+  {
+   "name": "donor_02",
+   "role": "donor",
+   "scroll": "PHerc0009B",
+   "vol": "PHerc0009B/segments/20250919125754-auto_grown_20250919055754487_inp_hr/surface-volumes/2.401um-0.35m-77keV-volume-20250820154339.zarr/0/",
+   "nlay": 109,
+   "yx": [
+    21586,
+    7215
+   ],
+   "layers": [
+    0,
+    109
+   ],
+   "sha256": "d7ea9f52f8524a1bab462cc43e2c0b268282804ea258102af167685e9d1c9e74",
+   "shape": [
+    109,
+    1216,
+    896
+   ]
+  },
+  {
+   "name": "donor_03",
+   "role": "donor",
+   "scroll": "PHerc0009B",
+   "vol": "PHerc0009B/segments/20250919125754-auto_grown_20250919055754487_inp_hr/surface-volumes/2.401um-0.35m-77keV-volume-20250820154339.zarr/0/",
+   "nlay": 109,
+   "yx": [
+    20022,
+    11442
+   ],
+   "layers": [
+    0,
+    109
+   ],
+   "sha256": "9021a307a2e831c9ae98caea9544e1ebb403afd3c43dd1ecc23b8c12e807661f",
+   "shape": [
+    109,
+    1216,
+    896
+   ]
+  },
+  {
+   "name": "donor_04",
+   "role": "donor",
+   "scroll": "PHerc0009B",
+   "vol": "PHerc0009B/segments/20250919125754-auto_grown_20250919055754487_inp_hr/surface-volumes/2.401um-0.35m-77keV-volume-20250820154339.zarr/0/",
+   "nlay": 109,
+   "yx": [
+    18382,
+    13290
+   ],
+   "layers": [
+    0,
+    109
+   ],
+   "sha256": "09f389bdc211b670cb6a51705e6e9d822c7ccfa328012ce6e16a3470ac0ef6ff",
+   "shape": [
+    109,
+    1216,
+    896
+   ]
+  },
+  {
+   "name": "donor_05",
+   "role": "donor",
+   "scroll": "PHerc0009B",
+   "vol": "PHerc0009B/segments/20250919125754-auto_grown_20250919055754487_inp_hr/surface-volumes/2.401um-0.35m-77keV-volume-20250820154339.zarr/0/",
+   "nlay": 109,
+   "yx": [
+    19786,
+    13342
+   ],
+   "layers": [
+    0,
+    109
+   ],
+   "sha256": "c96e7fe0cd5f9e9996732cba19ba65c34805636efaa40bc13776b62db55f9381",
+   "shape": [
+    109,
+    1216,
+    896
+   ]
+  },
+  {
+   "name": "donor_06",
+   "role": "donor",
+   "scroll": "PHerc0009B",
+   "vol": "PHerc0009B/segments/20250919125754-auto_grown_20250919055754487_inp_hr/surface-volumes/2.401um-0.35m-77keV-volume-20250820154339.zarr/0/",
+   "nlay": 109,
+   "yx": [
+    18470,
+    12641
+   ],
+   "layers": [
+    0,
+    109
+   ],
+   "sha256": "8569033e7b938d5e417532c8a1cc9d32c7ed493f28d276919070422f696301c2",
+   "shape": [
+    109,
+    1216,
+    896
+   ]
+  },
+  {
+   "name": "donor_07",
+   "role": "donor",
+   "scroll": "PHerc0009B",
+   "vol": "PHerc0009B/segments/20250919125754-auto_grown_20250919055754487_inp_hr/surface-volumes/2.401um-0.35m-77keV-volume-20250820154339.zarr/0/",
+   "nlay": 109,
+   "yx": [
+    19766,
+    14122
+   ],
+   "layers": [
+    0,
+    109
+   ],
+   "sha256": "0d2d53521855ae589bf1bc1be35301cbc3777918d1dea3017176a12a9460381d",
+   "shape": [
+    109,
+    1216,
+    896
+   ]
+  },
+  {
+   "name": "donor_08",
+   "role": "donor",
+   "scroll": "PHerc0009B",
+   "vol": "PHerc0009B/segments/20250919125754-auto_grown_20250919055754487_inp_hr/surface-volumes/2.401um-0.35m-77keV-volume-20250820154339.zarr/0/",
+   "nlay": 109,
+   "yx": [
+    19684,
+    6784
+   ],
+   "layers": [
+    0,
+    109
+   ],
+   "sha256": "7d295bc46ec2ea517679646b00b64be2a1f32d5efa29330916c142958453d9ce",
+   "shape": [
+    109,
+    1216,
+    896
+   ]
+  },
+  {
+   "name": "donor_09",
+   "role": "donor",
+   "scroll": "PHerc0009B",
+   "vol": "PHerc0009B/segments/20250919125754-auto_grown_20250919055754487_inp_hr/surface-volumes/2.401um-0.35m-77keV-volume-20250820154339.zarr/0/",
+   "nlay": 109,
+   "yx": [
+    21882,
+    9576
+   ],
+   "layers": [
+    0,
+    109
+   ],
+   "sha256": "3a040d9ccd5de68520496b49fe35be20f92d90e8d56d80c70eebd3f7f270a368",
+   "shape": [
+    109,
+    1216,
+    896
+   ]
+  },
+  {
+   "name": "donor_10",
+   "role": "donor",
+   "scroll": "PHerc0009B",
+   "vol": "PHerc0009B/segments/20250919125754-auto_grown_20250919055754487_inp_hr/surface-volumes/2.401um-0.35m-77keV-volume-20250820154339.zarr/0/",
+   "nlay": 109,
+   "yx": [
+    22537,
+    12711
+   ],
+   "layers": [
+    0,
+    109
+   ],
+   "sha256": "236638e3010b315ce8b469e1535da91b493ff24e90867f342186315c4f4a49f0",
+   "shape": [
+    109,
+    1216,
+    896
+   ]
+  },
+  {
+   "name": "donor_11",
+   "role": "donor",
+   "scroll": "PHerc0009B",
+   "vol": "PHerc0009B/segments/20250919125754-auto_grown_20250919055754487_inp_hr/surface-volumes/2.401um-0.35m-77keV-volume-20250820154339.zarr/0/",
+   "nlay": 109,
+   "yx": [
+    19923,
+    12416
+   ],
+   "layers": [
+    0,
+    109
+   ],
+   "sha256": "5a6b70a557f0e64fe0361c2b0cf279ad38c3f669cffd30797b1071b13eb4255d",
+   "shape": [
+    109,
+    1216,
+    896
+   ]
+  },
+  {
+   "name": "donor_12",
+   "role": "donor",
+   "scroll": "PHerc0009B",
+   "vol": "PHerc0009B/segments/20250919125754-auto_grown_20250919055754487_inp_hr/surface-volumes/2.401um-0.35m-77keV-volume-20250820154339.zarr/0/",
+   "nlay": 109,
+   "yx": [
+    19155,
+    8874
+   ],
+   "layers": [
+    0,
+    109
+   ],
+   "sha256": "843efbfe1f1eb0c0b4130cd4c7f99736ece720dcb4e184f672322bcbf39dccc1",
+   "shape": [
+    109,
+    1216,
+    896
+   ]
+  },
+  {
+   "name": "donor_13",
+   "role": "donor",
+   "scroll": "PHerc0009B",
+   "vol": "PHerc0009B/segments/20250919125754-auto_grown_20250919055754487_inp_hr/surface-volumes/2.401um-0.35m-77keV-volume-20250820154339.zarr/0/",
+   "nlay": 109,
+   "yx": [
+    18415,
+    9872
+   ],
+   "layers": [
+    0,
+    109
+   ],
+   "sha256": "0394d67c560f7c9151622d1f4b748ded80b7bf474a70b015abf689e798a6d65f",
+   "shape": [
+    109,
+    1216,
+    896
+   ]
+  },
+  {
+   "role": "host",
+   "scroll": "PHerc0500P2",
+   "vol": "PHerc0500P2/segments/20250825181859--1/surface-volumes/2.215um-0.4m-111keV-volume-20250526151718.zarr/0/",
+   "nlay": 118,
+   "yx": [
+    20934,
+    5367
+   ],
+   "layers": [
+    5,
+    114
+   ],
+   "name": "host_00",
+   "sha256": "3d48709b758f9133942b1f2d32315ea89e491482c01fd76a49ba709f23bc10f9",
+   "shape": [
+    109,
+    1216,
+    896
+   ]
+  },
+  {
+   "role": "host",
+   "scroll": "PHerc0500P2",
+   "vol": "PHerc0500P2/segments/20250825181859--1/surface-volumes/2.215um-0.4m-111keV-volume-20250526151718.zarr/0/",
+   "nlay": 118,
+   "yx": [
+    11561,
+    3606
+   ],
+   "layers": [
+    5,
+    114
+   ],
+   "name": "host_01",
+   "sha256": "c75fea7417cfc0fd193f9188856c4de22c01dfe381f3ab6867ac16e547a8f57e",
+   "shape": [
+    109,
+    1216,
+    896
+   ]
+  },
+  {
+   "role": "host",
+   "scroll": "PHerc0500P2",
+   "vol": "PHerc0500P2/segments/20250825181859--1/surface-volumes/2.215um-0.4m-111keV-volume-20250526151718.zarr/0/",
+   "nlay": 118,
+   "yx": [
+    12347,
+    8940
+   ],
+   "layers": [
+    5,
+    114
+   ],
+   "name": "host_02",
+   "sha256": "e706c09a80e2298046af6919d849ca380690b29be4856c2bc62658a64cb6d1f5",
+   "shape": [
+    109,
+    1216,
+    896
+   ]
+  },
+  {
+   "role": "host",
+   "scroll": "PHerc0500P2",
+   "vol": "PHerc0500P2/segments/20250825181859--1/surface-volumes/2.215um-0.4m-111keV-volume-20250526151718.zarr/0/",
+   "nlay": 118,
+   "yx": [
+    19307,
+    1109
+   ],
+   "layers": [
+    5,
+    114
+   ],
+   "name": "host_03",
+   "sha256": "9182b085c2d54c18447cec9f60f4595740c2a682f5a208a783fe62d817f2fc63",
+   "shape": [
+    109,
+    1216,
+    896
+   ]
+  },
+  {
+   "role": "host",
+   "scroll": "PHerc0500P2",
+   "vol": "PHerc0500P2/segments/20250825181859--1/surface-volumes/2.215um-0.4m-111keV-volume-20250526151718.zarr/0/",
+   "nlay": 118,
+   "yx": [
+    14317,
+    9955
+   ],
+   "layers": [
+    5,
+    114
+   ],
+   "name": "host_04",
+   "sha256": "145a3b27eb03a435e064c78885593a5ba09284f3038784f5691c698046833075",
+   "shape": [
+    109,
+    1216,
+    896
+   ]
+  },
+  {
+   "role": "host",
+   "scroll": "PHerc0139 w044",
+   "vol": "PHerc0139/segments/20260115000000-w044_2026011522/surface-volumes/2.399um-0.22m-78keV-volume-20260102150214.zarr/0/",
+   "nlay": 109,
+   "yx": [
+    16550,
+    12833
+   ],
+   "layers": [
+    0,
+    109
+   ],
+   "name": "host_05",
+   "sha256": "6a355d5df2d76879feb31d00d03ebde8cc55996a08ee9319c750fa3b5f25d6c7",
+   "shape": [
+    109,
+    1216,
+    896
+   ]
+  },
+  {
+   "role": "host",
+   "scroll": "PHerc0139 w044",
+   "vol": "PHerc0139/segments/20260115000000-w044_2026011522/surface-volumes/2.399um-0.22m-78keV-volume-20260102150214.zarr/0/",
+   "nlay": 109,
+   "yx": [
+    16258,
+    13484
+   ],
+   "layers": [
+    0,
+    109
+   ],
+   "name": "host_06",
+   "sha256": "78d4c3e69d1a2ae5e9ace32f5f57d47ed88376f6d990bc009cfbe93fc56dd458",
+   "shape": [
+    109,
+    1216,
+    896
+   ]
+  },
+  {
+   "role": "host",
+   "scroll": "PHerc0139 w044",
+   "vol": "PHerc0139/segments/20260115000000-w044_2026011522/surface-volumes/2.399um-0.22m-78keV-volume-20260102150214.zarr/0/",
+   "nlay": 109,
+   "yx": [
+    17767,
+    9411
+   ],
+   "layers": [
+    0,
+    109
+   ],
+   "name": "host_07",
+   "sha256": "e137e80935d0db4fc3f1227b1c1a0108d431306dfb1138671280ebd50765f023",
+   "shape": [
+    109,
+    1216,
+    896
+   ]
+  },
+  {
+   "role": "host",
+   "scroll": "PHerc0139 w044",
+   "vol": "PHerc0139/segments/20260115000000-w044_2026011522/surface-volumes/2.399um-0.22m-78keV-volume-20260102150214.zarr/0/",
+   "nlay": 109,
+   "yx": [
+    14758,
+    13352
+   ],
+   "layers": [
+    0,
+    109
+   ],
+   "name": "host_08",
+   "sha256": "4e706d0465258b713ce5770e9f86fa9cbf760dd20ec20cfcc24e3d8049afb8e8",
+   "shape": [
+    109,
+    1216,
+    896
+   ]
+  },
+  {
+   "role": "host",
+   "scroll": "PHerc0139 w044",
+   "vol": "PHerc0139/segments/20260115000000-w044_2026011522/surface-volumes/2.399um-0.22m-78keV-volume-20260102150214.zarr/0/",
+   "nlay": 109,
+   "yx": [
+    16873,
+    11903
+   ],
+   "layers": [
+    0,
+    109
+   ],
+   "name": "host_09",
+   "sha256": "05204a6ba37d2bcdd1f9c4debfa9b5a613a054506909832fcd52aff52a0176f4",
+   "shape": [
+    109,
+    1216,
+    896
+   ]
+  },
+  {
+   "role": "host",
+   "scroll": "PHerc1667 w018",
+   "vol": "PHerc1667/segments/20240304144031-w018_20240304144031_flatboi/surface-volumes/2.399um-0.22m-78keV-volume-20251217075048.zarr/0/",
+   "nlay": 109,
+   "yx": [
+    8998,
+    7870
+   ],
+   "layers": [
+    0,
+    109
+   ],
+   "name": "host_10",
+   "sha256": "876b8eced17f8c06c25dc814b5a0a3025597cb661b9a08d4c4ddfb11a51febf6",
+   "shape": [
+    109,
+    1216,
+    896
+   ]
+  },
+  {
+   "role": "host",
+   "scroll": "PHerc1667 w018",
+   "vol": "PHerc1667/segments/20240304144031-w018_20240304144031_flatboi/surface-volumes/2.399um-0.22m-78keV-volume-20251217075048.zarr/0/",
+   "nlay": 109,
+   "yx": [
+    21415,
+    20241
+   ],
+   "layers": [
+    0,
+    109
+   ],
+   "name": "host_11",
+   "sha256": "d9e01881f63dfc3cb8d723032cdf6ee23a5c2797a8faa4b96a3693390874cfe4",
+   "shape": [
+    109,
+    1216,
+    896
+   ]
+  },
+  {
+   "role": "host",
+   "scroll": "PHerc1667 w018",
+   "vol": "PHerc1667/segments/20240304144031-w018_20240304144031_flatboi/surface-volumes/2.399um-0.22m-78keV-volume-20251217075048.zarr/0/",
+   "nlay": 109,
+   "yx": [
+    23118,
+    20155
+   ],
+   "layers": [
+    0,
+    109
+   ],
+   "name": "host_12",
+   "sha256": "935b962cbb6788f550caadded60c8657e037f57c7ef4245fc48ade66c4d1317f",
+   "shape": [
+    109,
+    1216,
+    896
+   ]
+  },
+  {
+   "role": "host",
+   "scroll": "PHerc1667 w018",
+   "vol": "PHerc1667/segments/20240304144031-w018_20240304144031_flatboi/surface-volumes/2.399um-0.22m-78keV-volume-20251217075048.zarr/0/",
+   "nlay": 109,
+   "yx": [
+    26561,
+    26741
+   ],
+   "layers": [
+    0,
+    109
+   ],
+   "name": "host_13",
+   "sha256": "92a275827a1e97600d6328556952fc543b8ce673115b64bb91b7a320c44e575f",
+   "shape": [
+    109,
+    1216,
+    896
+   ]
+  },
+  {
+   "role": "host",
+   "scroll": "PHerc1667 w018",
+   "vol": "PHerc1667/segments/20240304144031-w018_20240304144031_flatboi/surface-volumes/2.399um-0.22m-78keV-volume-20251217075048.zarr/0/",
+   "nlay": 109,
+   "yx": [
+    31535,
+    73293
+   ],
+   "layers": [
+    0,
+    109
+   ],
+   "name": "host_14",
+   "sha256": "e2ccc46af68cbe76d6f0d2f7d55abcbde7a07b9b952cb9be47764acb0049dccb",
+   "shape": [
+    109,
+    1216,
+    896
+   ]
+  },
+  {
+   "role": "host",
+   "scroll": "PHerc1667 w018",
+   "vol": "PHerc1667/segments/20240304144031-w018_20240304144031_flatboi/surface-volumes/2.399um-0.22m-78keV-volume-20251217075048.zarr/0/",
+   "nlay": 109,
+   "yx": [
+    17903,
+    88931
+   ],
+   "layers": [
+    0,
+    109
+   ],
+   "name": "host_15",
+   "sha256": "2ca847d8752f90fa392becbb01093fc859c32bf59855237015099842514455db",
+   "shape": [
+    109,
+    1216,
+    896
+   ]
+  }
+ ]
+}

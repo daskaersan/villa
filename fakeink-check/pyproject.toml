@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fakeink-check"
+version = "0.1.0"
+description = "Paired real-thin-ink vs sham-paste check for Vesuvius Challenge ink models (false-alarm check)"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "fakeink-check contributors"}]
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.22", "scipy>=1.8", "requests>=2.25"]
+
+[project.optional-dependencies]
+torch = ["torch>=2.0"]
+
+[project.scripts]
+fakeink-check = "fakeink_check.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+fakeink_check = ["data/*.json", "data/*.npz", "adapters/vendor/*/*.py", "adapters/vendor/*/LICENSE*"]
