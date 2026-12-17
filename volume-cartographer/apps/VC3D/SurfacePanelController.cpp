@@ -20,6 +20,8 @@
 
 #include <nlohmann/json.hpp>
 
+#include <QAccessible>
+#include <QAccessibleWidget>
 #include <QAction>
 #include <QApplication>
 #include <QBrush>
@@ -126,6 +128,36 @@ std::string string_or(const nlohmann::json& meta, const char* key)
 
 } // namespace
 
+namespace {
+constexpr auto kPlainAccessibleProperty = "vc3dPlainAccessible";
+
+// The surface tree is rebuilt in place whenever the store changes (rows removed, added, re-sorted,
+// hidden by filters). With an accessibility client active (VoiceOver, UI automation) Qt's table
+// accessibility keeps per-cell interfaces in sync with those changes, and on macOS it ends up
+// deleting a stale cell interface (SIGSEGV in QAccessibleCache::deleteInterface from
+// QAccessibleTable::modelChange) right after a surface is saved. Expose this one widget as a plain
+// list instead: no per-cell interfaces, so nothing can go stale; the tree is still reachable and
+// clickable, only its cells are not listed individually.
+QAccessibleInterface* plainListAccessible(const QString&, QObject* object)
+{
+    auto* widget = qobject_cast<QWidget*>(object);
+    if (widget && widget->property(kPlainAccessibleProperty).toBool()) {
+        return new QAccessibleWidget(widget, QAccessible::List);
+    }
+    return nullptr;
+}
+
+void exposeAsPlainList(QWidget* widget)
+{
+    static const bool installed = [] {
+        QAccessible::installFactory(plainListAccessible);
+        return true;
+    }();
+    (void)installed;
+    widget->setProperty(kPlainAccessibleProperty, true);
+}
+} // namespace
+
 SurfacePanelController::SurfacePanelController(const UiRefs& ui,
                                                CState* state,
                                                SurfaceCatalog* catalog,
@@ -140,6 +172,7 @@ SurfacePanelController::SurfacePanelController(const UiRefs& ui,
     , _segmentationViewerProvider(std::move(segmentationViewerProvider))
 {
     if (_ui.treeWidget) {
+        exposeAsPlainList(_ui.treeWidget);
         _ui.treeWidget->setContextMenuPolicy(Qt::CustomContextMenu);
         setupSurfaceColumnMenu();
         restoreSurfaceColumnVisibility();
